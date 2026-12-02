@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { Plus, Check, Search, Layers, FileText, Calendar, Trash2, Edit } from 'lucide-react';
 import Modal from '../components/Modal';
@@ -45,7 +46,7 @@ const Inventory = () => {
   const fetchInventory = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:5000/api/inventory?search=${search}&status=${statusFilter}`, {
+      const response = await fetch(`${API_URL}/api/inventory?search=${search}&status=${statusFilter}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -64,7 +65,7 @@ const Inventory = () => {
   // Fetch employees list for asset assignment dropdown
   const fetchEmployees = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/employees?limit=100', {
+      const response = await fetch(API_URL + '/api/employees?limit=100', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -125,7 +126,7 @@ const Inventory = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:5000/api/inventory', {
+      const response = await fetch(API_URL + '/api/inventory', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: data
@@ -176,7 +177,7 @@ const Inventory = () => {
     setError('');
     try {
       if (actionType === 'verify') {
-        const response = await fetch(`http://localhost:5000/api/inventory/verify/${itemId}`, {
+        const response = await fetch(`${API_URL}/api/inventory/verify/${itemId}`, {
           method: 'PUT',
           headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -188,7 +189,7 @@ const Inventory = () => {
           setError(result.message || 'Verification failed.');
         }
       } else if (actionType === 'delete') {
-        const response = await fetch(`http://localhost:5000/api/inventory/${itemId}`, {
+        const response = await fetch(`${API_URL}/api/inventory/${itemId}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -212,7 +213,7 @@ const Inventory = () => {
       alert('No invoice receipt attached to this item.');
       return;
     }
-    const downloadUrl = `http://localhost:5000${filePath}`;
+    const downloadUrl = `${API_URL}${filePath}`;
     window.open(downloadUrl, '_blank');
   };
 

@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect, useRef } from 'react';
 import { Bell, Trash2, Check, User as UserIcon } from 'lucide-react';
 
@@ -14,7 +15,7 @@ const Navbar = () => {
   const fetchNotifications = async () => {
     if (!token) return;
     try {
-      const res = await fetch('http://localhost:5000/api/notifications', {
+      const res = await fetch(API_URL + '/api/notifications', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await res.json();
@@ -50,7 +51,7 @@ const Navbar = () => {
 
   const handleMarkAsRead = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/notifications/read/${id}`, {
+      const res = await fetch(`${API_URL}/api/notifications/read/${id}`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -65,7 +66,7 @@ const Navbar = () => {
 
   const handleDelete = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/notifications/${id}`, {
+      const res = await fetch(`${API_URL}/api/notifications/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -81,7 +82,7 @@ const Navbar = () => {
   // Safe avatar resolving with initials SVG fallback (fixes infinite loops and blinking)
   const getAvatarUrl = () => {
     if (user && user.photo && user.photo !== '/uploads/profiles/default.png' && user.photo.startsWith('/uploads')) {
-      return `http://localhost:5000${user.photo}`;
+      return `${API_URL}${user.photo}`;
     }
     const name = user ? user.name : 'HR';
     const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();

@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { Upload, Download, Trash2, Search, FileText, ShieldAlert } from 'lucide-react';
 import Modal from '../components/Modal';
@@ -32,7 +33,7 @@ const Documents = () => {
   const fetchDocuments = async () => {
     setLoading(true);
     try {
-      let url = 'http://localhost:5000/api/documents?';
+      let url = API_URL + '/api/documents?';
       if (filterType) url += `type=${filterType}&`;
       
       const res = await fetch(url, {
@@ -65,7 +66,7 @@ const Documents = () => {
   const fetchEmployees = async () => {
     if (!isElevated) return;
     try {
-      const response = await fetch('http://localhost:5000/api/employees?limit=100', {
+      const response = await fetch(API_URL + '/api/employees?limit=100', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -104,7 +105,7 @@ const Documents = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:5000/api/documents/upload', {
+      const response = await fetch(API_URL + '/api/documents/upload', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: data
@@ -135,7 +136,7 @@ const Documents = () => {
     if (!window.confirm(`Are you sure you want to permanently delete document: ${docName}?`)) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/documents/${id}`, {
+      const response = await fetch(`${API_URL}/api/documents/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -153,7 +154,7 @@ const Documents = () => {
 
   const handleDownload = (id, docName) => {
     // Standard file transfer download using URL mapping
-    const downloadUrl = `http://localhost:5000/api/documents/download/${id}`;
+    const downloadUrl = `${API_URL}/api/documents/download/${id}`;
     
     // We open a hidden anchor click to stream download
     const anchor = document.createElement('a');

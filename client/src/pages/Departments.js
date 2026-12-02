@@ -1,7 +1,7 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { Plus, Edit, Trash2, ShieldAlert } from 'lucide-react';
 import Modal from '../components/Modal';
-
 const Departments = () => {
   const [departments, setDepartments] = useState([]);
   const [employees, setEmployees] = useState([]);
@@ -28,7 +28,7 @@ const Departments = () => {
   const fetchDepartments = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:5000/api/departments', {
+      const response = await fetch(`${API_URL}/api/departments`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -47,7 +47,7 @@ const Departments = () => {
   // Fetch employees list for HOD dropdown (Managers or all employees)
   const fetchEmployees = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/employees?limit=100', {
+      const response = await fetch(`${API_URL}/api/employees?limit=100`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -82,7 +82,7 @@ const Departments = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:5000/api/departments', {
+      const response = await fetch(`${API_URL}/api/departments`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -125,7 +125,7 @@ const Departments = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/departments/${selectedDept.id}`, {
+      const response = await fetch(`${API_URL}/api/departments/${selectedDept.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -154,7 +154,7 @@ const Departments = () => {
     if (!window.confirm(`Are you sure you want to delete the ${deptName} department? Associated employees will be unassigned.`)) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/departments/${id}`, {
+      const response = await fetch(`${API_URL}/api/departments/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });

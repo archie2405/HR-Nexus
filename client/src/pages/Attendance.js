@@ -1,6 +1,6 @@
+import API_URL from '../api';
 import React, { useState, useEffect, useCallback } from 'react';
 import { Clock, Calendar, ShieldAlert, Search, MapPin, ShieldCheck } from 'lucide-react';
-
 const getLocalDate = () => {
   const parts = new Intl.DateTimeFormat('en-CA', {
     year: 'numeric', month: '2-digit', day: '2-digit'
@@ -77,7 +77,7 @@ const Attendance = () => {
     if (!isEmployee) return;
     try {
       const today = attendanceSecurity?.businessDate || getLocalDate();
-      const res = await fetch(`http://localhost:5000/api/attendance/history/${currentUser.employee_id}?month=${today.slice(0, 7)}`, {
+      const res = await fetch(`${API_URL}/api/attendance/history/${currentUser.employee_id}?month=${today.slice(0, 7)}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await res.json();
@@ -94,7 +94,7 @@ const Attendance = () => {
   const fetchAttendanceSecurity = useCallback(async () => {
     if (!isEmployee) return;
     try {
-      const res = await fetch('http://localhost:5000/api/attendance/security-config', {
+      const res = await fetch(`${API_URL}/api/attendance/security-config`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await res.json();
@@ -110,7 +110,7 @@ const Attendance = () => {
     if (!isElevated) return;
     try {
       // Prioritize Date, then Month
-      let url = `http://localhost:5000/api/attendance/logs?search=${search}&department_id=${filterDept}`;
+     let url = `${API_URL}/api/attendance/logs?search=${search}&department_id=${filterDept}`;
       if (filterDate) {
         url += `&date=${filterDate}`;
       } else if (filterMonth) {
@@ -134,7 +134,7 @@ const Attendance = () => {
     if (!isElevated) return;
     try {
       // Departments
-      const deptRes = await fetch('http://localhost:5000/api/departments', {
+      const deptRes = await fetch(`${API_URL}/api/departments`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const deptResult = await deptRes.json();
@@ -184,7 +184,7 @@ const Attendance = () => {
     setClockLoading(true);
     try {
       const location = await getPunchLocation();
-      const res = await fetch('http://localhost:5000/api/attendance/clock-in', {
+      const res = await fetch(`${API_URL}/api/attendance/clock-in`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ location })
@@ -213,7 +213,7 @@ const Attendance = () => {
     setClockLoading(true);
     try {
       const location = await getPunchLocation();
-      const res = await fetch('http://localhost:5000/api/attendance/clock-out', {
+      const res = await fetch(`${API_URL}/api/attendance/clock-out`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ location })

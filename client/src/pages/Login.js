@@ -1,8 +1,9 @@
+import API_URL from '../api';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
 
-const AUTH_URL = 'http://localhost:5000/api/auth';
+const AUTH_URL = API_URL + '/api/auth';
 
 const Login = () => {
   const [mode, setMode] = useState('login');

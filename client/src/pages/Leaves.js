@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { Plus, Check, X, ShieldAlert, Calendar } from 'lucide-react';
 import Modal from '../components/Modal';
@@ -34,7 +35,7 @@ const Leaves = () => {
     try {
       // 1. Fetch personal leaves if registered employee
       if (isEmployee) {
-        const personalRes = await fetch(`http://localhost:5000/api/leaves/employee/${currentUser.employee_id}`, {
+        const personalRes = await fetch(`${API_URL}/api/leaves/employee/${currentUser.employee_id}`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const personalResult = await personalRes.json();
@@ -45,7 +46,7 @@ const Leaves = () => {
 
       // 2. Fetch all leave requests if HR/Manager/Admin
       if (isElevated) {
-        const requestsRes = await fetch('http://localhost:5000/api/leaves/requests', {
+        const requestsRes = await fetch(API_URL + '/api/leaves/requests', {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const requestsResult = await requestsRes.json();
@@ -94,7 +95,7 @@ const Leaves = () => {
 
     setFormLoading(true);
     try {
-      const response = await fetch('http://localhost:5000/api/leaves/apply', {
+      const response = await fetch(API_URL + '/api/leaves/apply', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -149,7 +150,7 @@ const Leaves = () => {
     setDecisionLoading(true);
     setError('');
     try {
-      const response = await fetch(`http://localhost:5000/api/leaves/action/${id}`, {
+      const response = await fetch(`${API_URL}/api/leaves/action/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

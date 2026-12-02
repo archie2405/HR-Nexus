@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { Settings as SettingsIcon, ShieldAlert, Plus, Trash2, CalendarDays } from 'lucide-react';
 
@@ -29,7 +30,7 @@ const Settings = () => {
 
   const fetchSettings = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/settings', {
+      const response = await fetch(API_URL + '/api/settings', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -50,7 +51,7 @@ const Settings = () => {
 
   const fetchHolidays = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/settings/holidays', {
+      const response = await fetch(API_URL + '/api/settings/holidays', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -79,7 +80,7 @@ const Settings = () => {
     setSaving(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/settings', {
+      const response = await fetch(API_URL + '/api/settings', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -119,7 +120,7 @@ const Settings = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:5000/api/settings/holidays', {
+      const response = await fetch(API_URL + '/api/settings/holidays', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -146,7 +147,7 @@ const Settings = () => {
     if (!window.confirm('Delete this calendar event?')) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/settings/holidays/${id}`, {
+      const response = await fetch(`${API_URL}/api/settings/holidays/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });

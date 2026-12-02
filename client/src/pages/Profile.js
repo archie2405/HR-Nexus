@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { User, Lock, CalendarCheck, ShieldAlert, KeyRound } from 'lucide-react';
 
@@ -34,7 +35,7 @@ const Profile = () => {
     }
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:5000/api/employees/${currentUser.employee_id}`, {
+      const response = await fetch(`${API_URL}/api/employees/${currentUser.employee_id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -64,7 +65,7 @@ const Profile = () => {
     setSaving(true);
 
     try {
-      const response = await fetch(`http://localhost:5000/api/employees/${employee.employee_id}`, {
+      const response = await fetch(`${API_URL}/api/employees/${employee.employee_id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -110,7 +111,7 @@ const Profile = () => {
 
     setSaving(true);
     try {
-      const response = await fetch('http://localhost:5000/api/auth/change-password', {
+      const response = await fetch(API_URL + '/api/auth/change-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -158,7 +159,7 @@ const Profile = () => {
 
   const getAvatarUrl = () => {
     if (employee && employee.photo && employee.photo !== '/uploads/profiles/default.png' && employee.photo.startsWith('/uploads')) {
-      return `http://localhost:5000${employee.photo}`;
+      return `${API_URL}${employee.photo}`;
     }
     const name = employee ? employee.name : 'HR';
     const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();

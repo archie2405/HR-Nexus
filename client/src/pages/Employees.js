@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { 
   Plus, 
@@ -16,7 +17,7 @@ import Modal from '../components/Modal';
 const Employees = () => {
   const getAvatarUrl = (photo, name) => {
     if (photo && photo !== '/uploads/profiles/default.png' && photo !== '/uploads/profiles/default.jpg' && photo.startsWith('/uploads')) {
-      return `http://localhost:5000${photo}`;
+      return `${API_URL}${photo}`;
     }
     const empName = name || 'HR';
     const initials = empName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
@@ -75,7 +76,7 @@ const Employees = () => {
   const fetchEmployees = async () => {
     setLoading(true);
     try {
-      const url = `http://localhost:5000/api/employees?search=${search}&department=${deptFilter}&status=${statusFilter}&sortBy=${sortBy}&sortOrder=${sortOrder}&page=${page}&limit=${limit}`;
+      const url = `${API_URL}/api/employees?search=${search}&department=${deptFilter}&status=${statusFilter}&sortBy=${sortBy}&sortOrder=${sortOrder}&page=${page}&limit=${limit}`;
       const response = await fetch(url, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -97,7 +98,7 @@ const Employees = () => {
   // Fetch departments for dropdown
   const fetchDepartments = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/departments', {
+      const response = await fetch(API_URL + '/api/departments', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -172,7 +173,7 @@ const Employees = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:5000/api/employees', {
+      const response = await fetch(API_URL + '/api/employees', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: data
@@ -231,7 +232,7 @@ const Employees = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/employees/${selectedEmp.employee_id}`, {
+      const response = await fetch(`${API_URL}/api/employees/${selectedEmp.employee_id}`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}` },
         body: data
@@ -259,7 +260,7 @@ const Employees = () => {
     if (!window.confirm(`Are you absolutely sure you want to delete employee ${empId}? This will remove all associated user and history data.`)) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/employees/${empId}`, {
+      const response = await fetch(`${API_URL}/api/employees/${empId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });

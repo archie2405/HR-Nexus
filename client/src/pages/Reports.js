@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { FileText, Printer, Download, Search, ShieldAlert, BarChart } from 'lucide-react';
 
@@ -19,7 +20,7 @@ const Reports = () => {
   // Fetch departments for query filters
   const fetchDepartments = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/departments', {
+      const response = await fetch(API_URL + '/api/departments', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -34,7 +35,7 @@ const Reports = () => {
   // Fetch report logs history
   const fetchReportLogs = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/reports/logs', {
+      const response = await fetch(API_URL + '/api/reports/logs', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -57,7 +58,7 @@ const Reports = () => {
     setLoading(true);
 
     try {
-      let url = `http://localhost:5000/api/reports/generate?type=${reportType}&month=${month}&department_id=${departmentId}&status=${status}`;
+      let url = `${API_URL}/api/reports/generate?type=${reportType}&month=${month}&department_id=${departmentId}&status=${status}`;
       const response = await fetch(url, {
         headers: { 'Authorization': `Bearer ${token}` }
       });

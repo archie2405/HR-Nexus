@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect } from 'react';
 import { 
   Users, 
@@ -21,7 +22,6 @@ import {
   Tooltip, 
   Legend 
 } from 'chart.js';
-
 // Register ChartJS modules
 ChartJS.register(
   CategoryScale, 
@@ -43,9 +43,9 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/dashboard/stats', {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
+        const response = await fetch(`${API_URL}/api/dashboard/stats`, {
+  headers: { 'Authorization': `Bearer ${token}` }
+});
         const result = await response.json();
         
         if (!response.ok) {

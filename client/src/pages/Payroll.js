@@ -1,3 +1,4 @@
+import API_URL from '../api';
 import React, { useState, useEffect, useCallback } from 'react';
 import { Plus, Search, ShieldAlert, FileText, Printer, ArrowLeft } from 'lucide-react';
 import Modal from '../components/Modal';
@@ -44,7 +45,7 @@ const Payroll = () => {
     setLoading(true);
     setError('');
     try {
-      const url = `http://localhost:5000/api/payroll/history?month=${filterMonth}&department_id=${filterDept}&search=${search}`;
+      const url = `${API_URL}/api/payroll/history?month=${filterMonth}&department_id=${filterDept}&search=${search}`;
       const res = await fetch(url, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -64,7 +65,7 @@ const Payroll = () => {
   const fetchSupportingData = useCallback(async () => {
     if (!isHRAdmin) return;
     try {
-      const empRes = await fetch('http://localhost:5000/api/employees?limit=100', {
+      const empRes = await fetch(API_URL + '/api/employees?limit=100', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const empResult = await empRes.json();
@@ -72,7 +73,7 @@ const Payroll = () => {
         setEmployees(empResult.data);
       }
 
-      const deptRes = await fetch('http://localhost:5000/api/departments', {
+      const deptRes = await fetch(API_URL + '/api/departments', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const deptResult = await deptRes.json();
@@ -104,7 +105,7 @@ const Payroll = () => {
     setFormLoading(true);
 
     try {
-      const res = await fetch('http://localhost:5000/api/payroll/generate', {
+      const res = await fetch(API_URL + '/api/payroll/generate', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -140,7 +141,7 @@ const Payroll = () => {
 
   const handleFetchPayslip = async (recordId) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/payroll/payslip/${recordId}`, {
+      const res = await fetch(`${API_URL}/api/payroll/payslip/${recordId}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await res.json();
