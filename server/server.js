@@ -15,6 +15,7 @@ const configuredOrigins = (process.env.CLIENT_ORIGINS || '')
   .filter(Boolean);
 const allowedOrigins = new Set([
   'https://hr-nexus-wqjf-seven.vercel.app',
+  'https://hr-nexus-wou5.vercel.app',
   ...configuredOrigins
 ]);
 
