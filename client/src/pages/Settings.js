@@ -1,9 +1,8 @@
 import API_URL from '../api';
-import React, { useState, useEffect } from 'react';
-import { Settings as SettingsIcon, ShieldAlert, Plus, Trash2, CalendarDays } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Settings as SettingsIcon, Plus, Trash2, CalendarDays } from 'lucide-react';
 
 const Settings = () => {
-  const [settings, setSettings] = useState(null);
   const [holidays, setHolidays] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -28,14 +27,13 @@ const Settings = () => {
 
   const token = localStorage.getItem('token');
 
-  const fetchSettings = async () => {
+  const fetchSettings = useCallback(async () => {
     try {
       const response = await fetch(API_URL + '/api/settings', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
       if (result.success) {
-        setSettings(result.data);
         setCompanyName(result.data.company_name);
         setOfficeAddress(result.data.office_address);
         setContactEmail(result.data.contact_email);
@@ -47,9 +45,9 @@ const Settings = () => {
     } catch (err) {
       console.error('Error fetching settings:', err);
     }
-  };
+  }, [token]);
 
-  const fetchHolidays = async () => {
+  const fetchHolidays = useCallback(async () => {
     try {
       const response = await fetch(API_URL + '/api/settings/holidays', {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -61,7 +59,7 @@ const Settings = () => {
     } catch (err) {
       console.error('Error fetching holidays:', err);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
     const init = async () => {
@@ -71,7 +69,7 @@ const Settings = () => {
       setLoading(false);
     };
     init();
-  }, []);
+  }, [fetchHolidays, fetchSettings]);
 
   const handleSaveSettings = async (e) => {
     e.preventDefault();

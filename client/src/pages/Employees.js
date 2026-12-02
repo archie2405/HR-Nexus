@@ -1,5 +1,5 @@
 import API_URL from '../api';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   Plus, 
   Search, 
@@ -9,8 +9,6 @@ import {
   ArrowUpDown, 
   ChevronLeft, 
   ChevronRight,
-  UserCheck2,
-  AlertTriangle 
 } from 'lucide-react';
 import Modal from '../components/Modal';
 
@@ -73,7 +71,7 @@ const Employees = () => {
   const isWritable = currentUser && ['Admin', 'HR'].includes(currentUser.role);
 
   // Fetch employees
-  const fetchEmployees = async () => {
+  const fetchEmployees = useCallback(async () => {
     setLoading(true);
     try {
       const url = `${API_URL}/api/employees?search=${search}&department=${deptFilter}&status=${statusFilter}&sortBy=${sortBy}&sortOrder=${sortOrder}&page=${page}&limit=${limit}`;
@@ -93,10 +91,10 @@ const Employees = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [deptFilter, limit, page, search, sortBy, sortOrder, statusFilter, token]);
 
   // Fetch departments for dropdown
-  const fetchDepartments = async () => {
+  const fetchDepartments = useCallback(async () => {
     try {
       const response = await fetch(API_URL + '/api/departments', {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -108,15 +106,15 @@ const Employees = () => {
     } catch (err) {
       console.error('Error fetching departments:', err);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
     fetchEmployees();
-  }, [search, deptFilter, statusFilter, sortBy, sortOrder, page]);
+  }, [fetchEmployees]);
 
   useEffect(() => {
     fetchDepartments();
-  }, []);
+  }, [fetchDepartments]);
 
   const handleSort = (field) => {
     if (sortBy === field) {

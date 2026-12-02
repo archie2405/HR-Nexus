@@ -1,6 +1,6 @@
 import API_URL from '../api';
-import React, { useState, useEffect } from 'react';
-import { User, Lock, CalendarCheck, ShieldAlert, KeyRound } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { User, CalendarCheck, ShieldAlert } from 'lucide-react';
 
 const Profile = () => {
   const [activeTab, setActiveTab] = useState('info');
@@ -27,15 +27,16 @@ const Profile = () => {
   const token = localStorage.getItem('token');
   const userString = localStorage.getItem('user');
   const currentUser = userString ? JSON.parse(userString) : null;
+  const employeeId = currentUser?.employee_id;
 
-  const fetchProfile = async () => {
-    if (!currentUser || !currentUser.employee_id) {
+  const fetchProfile = useCallback(async () => {
+    if (!employeeId) {
       setLoading(false);
       return;
     }
     setLoading(true);
     try {
-      const response = await fetch(`${API_URL}/api/employees/${currentUser.employee_id}`, {
+      const response = await fetch(`${API_URL}/api/employees/${employeeId}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const result = await response.json();
@@ -52,11 +53,11 @@ const Profile = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [employeeId, token]);
 
   useEffect(() => {
     fetchProfile();
-  }, []);
+  }, [fetchProfile]);
 
   const handleUpdateInfo = async (e) => {
     e.preventDefault();

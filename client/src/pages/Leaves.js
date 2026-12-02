@@ -1,5 +1,5 @@
 import API_URL from '../api';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Plus, Check, X, ShieldAlert, Calendar } from 'lucide-react';
 import Modal from '../components/Modal';
 
@@ -8,7 +8,6 @@ const Leaves = () => {
   const [pendingRequests, setPendingRequests] = useState([]);
   const [allHistory, setAllHistory] = useState([]);
   
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   // Modal controls
@@ -30,8 +29,7 @@ const Leaves = () => {
   const isElevated = currentUser && ['Admin', 'HR', 'Manager'].includes(currentUser.role);
 
   // Fetch leave logs
-  const fetchLeaves = async () => {
-    setLoading(true);
+  const fetchLeaves = useCallback(async () => {
     try {
       // 1. Fetch personal leaves if registered employee
       if (isEmployee) {
@@ -60,14 +58,12 @@ const Leaves = () => {
       }
     } catch (err) {
       setError('Error fetching leave details.');
-    } finally {
-      setLoading(false);
     }
-  };
+  }, [currentUser?.employee_id, isElevated, isEmployee, token]);
 
   useEffect(() => {
     fetchLeaves();
-  }, []);
+  }, [fetchLeaves]);
 
   const resetForm = () => {
     setLeaveType('Casual');

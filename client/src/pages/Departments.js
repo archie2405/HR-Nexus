@@ -1,5 +1,5 @@
 import API_URL from '../api';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Plus, Edit, Trash2, ShieldAlert } from 'lucide-react';
 import Modal from '../components/Modal';
 const Departments = () => {
@@ -25,7 +25,7 @@ const Departments = () => {
   const isWritable = currentUser && ['Admin', 'HR'].includes(currentUser.role);
 
   // Fetch departments
-  const fetchDepartments = async () => {
+  const fetchDepartments = useCallback(async () => {
     setLoading(true);
     try {
       const response = await fetch(`${API_URL}/api/departments`, {
@@ -42,10 +42,10 @@ const Departments = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [token]);
 
   // Fetch employees list for HOD dropdown (Managers or all employees)
-  const fetchEmployees = async () => {
+  const fetchEmployees = useCallback(async () => {
     try {
       const response = await fetch(`${API_URL}/api/employees?limit=100`, {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -57,12 +57,12 @@ const Departments = () => {
     } catch (err) {
       console.error('Error fetching employees:', err);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
     fetchDepartments();
     fetchEmployees();
-  }, []);
+  }, [fetchDepartments, fetchEmployees]);
 
   const resetForm = () => {
     setName('');

@@ -1,6 +1,6 @@
 import API_URL from '../api';
-import React, { useState, useEffect } from 'react';
-import { FileText, Printer, Download, Search, ShieldAlert, BarChart } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { FileText, Printer, Download, ShieldAlert, BarChart } from 'lucide-react';
 
 const Reports = () => {
   const [reportType, setReportType] = useState('Employee');
@@ -18,7 +18,7 @@ const Reports = () => {
   const token = localStorage.getItem('token');
 
   // Fetch departments for query filters
-  const fetchDepartments = async () => {
+  const fetchDepartments = useCallback(async () => {
     try {
       const response = await fetch(API_URL + '/api/departments', {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -30,10 +30,10 @@ const Reports = () => {
     } catch (err) {
       console.error('Error fetching departments list:', err);
     }
-  };
+  }, [token]);
 
   // Fetch report logs history
-  const fetchReportLogs = async () => {
+  const fetchReportLogs = useCallback(async () => {
     try {
       const response = await fetch(API_URL + '/api/reports/logs', {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -45,12 +45,12 @@ const Reports = () => {
     } catch (err) {
       console.error('Error fetching logs:', err);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
     fetchDepartments();
     fetchReportLogs();
-  }, []);
+  }, [fetchDepartments, fetchReportLogs]);
 
   const handleGenerateReport = async (e) => {
     e.preventDefault();

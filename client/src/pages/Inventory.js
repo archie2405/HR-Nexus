@@ -1,6 +1,6 @@
 import API_URL from '../api';
-import React, { useState, useEffect } from 'react';
-import { Plus, Check, Search, Layers, FileText, Calendar, Trash2, Edit } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Plus, Check, Search, Layers, FileText, Trash2 } from 'lucide-react';
 import Modal from '../components/Modal';
 
 const Inventory = () => {
@@ -15,8 +15,6 @@ const Inventory = () => {
 
   // Modals
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const [isEditOpen, setIsEditOpen] = useState(false);
-  const [selectedItem, setSelectedItem] = useState(null);
 
   // Form states
   const [formData, setFormData] = useState({
@@ -43,7 +41,7 @@ const Inventory = () => {
   const isVerifier = currentUser && ['Admin', 'HR'].includes(currentUser.role);
 
   // Fetch inventory
-  const fetchInventory = async () => {
+  const fetchInventory = useCallback(async () => {
     setLoading(true);
     try {
       const response = await fetch(`${API_URL}/api/inventory?search=${search}&status=${statusFilter}`, {
@@ -60,10 +58,10 @@ const Inventory = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [search, statusFilter, token]);
 
   // Fetch employees list for asset assignment dropdown
-  const fetchEmployees = async () => {
+  const fetchEmployees = useCallback(async () => {
     try {
       const response = await fetch(API_URL + '/api/employees?limit=100', {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -75,15 +73,15 @@ const Inventory = () => {
     } catch (err) {
       console.error('Error fetching employees list:', err);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
     fetchInventory();
-  }, [search, statusFilter]);
+  }, [fetchInventory]);
 
   useEffect(() => {
     fetchEmployees();
-  }, []);
+  }, [fetchEmployees]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;

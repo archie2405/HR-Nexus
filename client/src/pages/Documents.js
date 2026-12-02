@@ -1,5 +1,5 @@
 import API_URL from '../api';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Upload, Download, Trash2, Search, FileText, ShieldAlert } from 'lucide-react';
 import Modal from '../components/Modal';
 
@@ -30,7 +30,7 @@ const Documents = () => {
   const isElevated = currentUser && ['Admin', 'HR', 'Manager'].includes(currentUser.role);
 
   // Fetch documents list
-  const fetchDocuments = async () => {
+  const fetchDocuments = useCallback(async () => {
     setLoading(true);
     try {
       let url = API_URL + '/api/documents?';
@@ -60,10 +60,10 @@ const Documents = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filterType, isElevated, search, token]);
 
   // Fetch employees list for HR upload dropdown
-  const fetchEmployees = async () => {
+  const fetchEmployees = useCallback(async () => {
     if (!isElevated) return;
     try {
       const response = await fetch(API_URL + '/api/employees?limit=100', {
@@ -76,15 +76,15 @@ const Documents = () => {
     } catch (err) {
       console.error('Error fetching employees list:', err);
     }
-  };
+  }, [isElevated, token]);
 
   useEffect(() => {
     fetchDocuments();
-  }, [filterType, search]);
+  }, [fetchDocuments]);
 
   useEffect(() => {
     fetchEmployees();
-  }, []);
+  }, [fetchEmployees]);
 
   const handleUploadSubmit = async (e) => {
     e.preventDefault();

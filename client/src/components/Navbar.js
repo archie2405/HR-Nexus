@@ -1,6 +1,6 @@
 import API_URL from '../api';
-import React, { useState, useEffect, useRef } from 'react';
-import { Bell, Trash2, Check, User as UserIcon } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Bell, Trash2, Check } from 'lucide-react';
 
 const Navbar = () => {
   const [notifications, setNotifications] = useState([]);
@@ -12,7 +12,7 @@ const Navbar = () => {
   const token = localStorage.getItem('token');
 
   // Fetch notifications
-  const fetchNotifications = async () => {
+  const fetchNotifications = useCallback(async () => {
     if (!token) return;
     try {
       const res = await fetch(API_URL + '/api/notifications', {
@@ -25,7 +25,7 @@ const Navbar = () => {
     } catch (error) {
       console.error('Error fetching notifications:', error);
     }
-  };
+  }, [token]);
 
   useEffect(() => {
     fetchNotifications();
@@ -33,7 +33,7 @@ const Navbar = () => {
     // Poll every 30 seconds for live notifications
     const interval = setInterval(fetchNotifications, 30000);
     return () => clearInterval(interval);
-  }, []);
+  }, [fetchNotifications]);
 
   // Close dropdown on click outside
   useEffect(() => {
