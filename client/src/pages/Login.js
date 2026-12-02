@@ -5,6 +5,26 @@ import { ShieldAlert } from 'lucide-react';
 
 const AUTH_URL = `${API_URL}/api/auth`;
 
+const readAuthResponse = async (response) => {
+  const responseText = await response.text();
+
+  try {
+    return JSON.parse(responseText);
+  } catch {
+    const contentType = response.headers.get('content-type') || 'unknown content type';
+    console.error('Authentication endpoint returned a non-JSON response.', {
+      status: response.status,
+      contentType
+    });
+
+    if (response.status === 404) {
+      throw new Error('The authentication endpoint was not found. Check the deployed API URL and backend route.');
+    }
+
+    throw new Error(`The HR server returned an unexpected response (HTTP ${response.status}, ${contentType}). Check the deployed API URL and Render service.`);
+  }
+};
+
 const Login = () => {
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState('');
@@ -64,10 +84,13 @@ const Login = () => {
           : { email: email.trim(), password };
       const response = await fetch(`${AUTH_URL}/${endpoint}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
         body: JSON.stringify(body)
       });
-      const result = await response.json();
+      const result = await readAuthResponse(response);
       if (!response.ok) throw new Error(result.message || 'Request failed.');
 
       if (mode === 'login') {
