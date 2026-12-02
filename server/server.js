@@ -9,12 +9,14 @@ const PORT = process.env.PORT || 4000;
 
 // Allow only explicitly configured frontend origins in production.
 // Set CLIENT_ORIGINS in Render to a comma-separated list of exact origins.
-const allowedOrigins = new Set(
-  (process.env.CLIENT_ORIGINS || '')
-    .split(',')
-    .map(origin => origin.trim())
-    .filter(Boolean)
-);
+const configuredOrigins = (process.env.CLIENT_ORIGINS || '')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
+const allowedOrigins = new Set([
+  'https://hr-nexus-wqjf-seven.vercel.app',
+  ...configuredOrigins
+]);
 
 if (process.env.NODE_ENV !== 'production') {
   allowedOrigins.add('http://localhost:3000');

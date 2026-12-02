@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
 
-const AUTH_URL = API_URL + '/api/auth';
+const AUTH_URL = `${API_URL}/api/auth`;
 
 const Login = () => {
   const [mode, setMode] = useState('login');
@@ -85,7 +85,7 @@ const Login = () => {
       }
     } catch (requestError) {
       setError(requestError instanceof TypeError
-        ? 'Cannot reach the HR server. Make sure XAMPP MySQL and the API on port 5000 are running, then try again.'
+        ? 'The HR service could not be reached. Check your connection and try again. If the issue continues, contact your administrator.'
         : requestError.message || 'The request could not be completed.');
     } finally {
       setLoading(false);
