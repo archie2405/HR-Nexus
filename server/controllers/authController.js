@@ -63,9 +63,16 @@ exports.login = async (req, res) => {
       }
     });
   } catch (error) {
-    console.error('Login error:', error && error.message ? error.message : error);
+    const errorCode = String(error && error.code ? error.code : 'UNKNOWN');
+    const databaseError = errorCode.startsWith('ER_') || errorCode.startsWith('ECONN') || errorCode.startsWith('PROTOCOL_');
+    console.error('Login error:', { code: errorCode, message: error && error.message ? error.message : String(error) });
     console.error(error && error.stack ? error.stack : error);
-    return res.status(500).json({ success: false, message: 'Internal server error.' });
+    return res.status(500).json({
+      success: false,
+      message: databaseError
+        ? 'The login database could not be queried. Contact the administrator to check the TiDB connection and users table.'
+        : 'The login service encountered a server error. Contact the administrator.'
+    });
   }
 };
 

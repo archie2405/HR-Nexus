@@ -109,9 +109,21 @@ app.use((err, req, res, next) => {
 const startServer = async () => {
   try {
     const connection = await db.getConnection();
-    await connection.ping();
-    connection.release();
-    console.log('Database connection verified successfully.');
+    try {
+      await connection.ping();
+      console.log('Database connection verified successfully.');
+      try {
+        await connection.query('SELECT 1 FROM users LIMIT 1');
+        console.log('Authentication users table is accessible.');
+      } catch (schemaError) {
+        console.error('Authentication users table check failed:', {
+          code: schemaError && schemaError.code ? schemaError.code : 'UNKNOWN',
+          message: schemaError && schemaError.message ? schemaError.message : String(schemaError)
+        });
+      }
+    } finally {
+      connection.release();
+    }
   } catch (dbError) {
     console.error('Database connection failed. Start MySQL and check server/.env:', dbError && dbError.message ? dbError.message : dbError);
     process.exit(1);

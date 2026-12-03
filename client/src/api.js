@@ -1,6 +1,6 @@
 const DEFAULT_API_URL = process.env.NODE_ENV === 'development'
   ? 'http://localhost:5000'
-  : 'https://hr-nexus-elbz.onrender.com';
+  : 'https://hr-nexus-e1bz.onrender.com';
 
 // CRA embeds this value at build time. Reject pasted multi-line values so a
 // duplicated URL cannot become part of an API path (and produce an HTML 404).

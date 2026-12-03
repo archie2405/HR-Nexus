@@ -108,7 +108,7 @@ const Login = () => {
       }
     } catch (requestError) {
       setError(requestError instanceof TypeError
-        ? 'The HR service could not be reached. Check your connection and try again. If the issue continues, contact your administrator.'
+        ? 'Could not reach the HR API. Verify the Vercel API URL, that the Render service is live, and that Render CORS allows this site. Browsers report CORS and network failures with the same connection error.'
         : requestError.message || 'The request could not be completed.');
     } finally {
       setLoading(false);
